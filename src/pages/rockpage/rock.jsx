@@ -6,7 +6,6 @@ import RockIndexCard from "./rockindex/rockIndexCard";
 import Heading from "../others/heading";
 import MyNetWorth from "./rockPnlReport/mynetworth";
 import Footer from "../others/footer";
-import IpoCard from "./rockIpos/ipoCard";
 import RightArrow from "../others/rightArrow";
 import SwingStockCard from "./rockSwingStock/swingStockCard";
 import { getAllSwingStocksService, } from "../../firebase/services/rockService";
@@ -121,11 +120,6 @@ return(<>
 </div>
 <RightArrow></RightArrow>
 
-{/* most popular ipo*/}
-<SmallHeading heading={"Best upcoming ipos"}></SmallHeading>
-<div className="ipo-details w-full h-55 justify-center items-center p-5  flex scroller gap-3">
-<h1 className="text-gray-600">Comming soon...</h1>
-</div>
 <RightArrow></RightArrow>
 
 {/* personal pnl of rock team */}

@@ -1,127 +1,247 @@
+
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { getAuth, signOut } from "firebase/auth";
-import { useNavigate } from "react-router-dom";
 import { RiVipDiamondFill } from "react-icons/ri";
-import { FaGraduationCap } from "react-icons/fa";
-import { FaSun, FaMoon } from "react-icons/fa";
+import { FaGraduationCap, FaSun, FaMoon } from "react-icons/fa";
 import { jwtDecode } from "jwt-decode";
 
+function Navbar() {
+  const [login, setLogin] = useState(false);
+  const [role, setRole] = useState(null);
+  const [dark, setDark] = useState(
+    document.documentElement.classList.contains("dark")
+  );
+  const [more, setMore] = useState(false);
 
-function Navbar(){
+  const location = useLocation();
+  const navigate = useNavigate();
 
-    const [show,setShow] = useState(true);
-    const [login , setLogin] = useState(false)
-    const [role , setRole] = useState();
-    const[dark,setDark] = useState(false);
-    const navigate = useNavigate()
+  // Check Login
+  useEffect(() => {
+    const token = localStorage.getItem("token");
 
-    let change = ()=>{
-        setShow(!show);
+    try {
+      const data = token ? jwtDecode(token) : null;
+      setLogin(!!data);
+      setRole(data?.role || null);
+    } catch {
+      setLogin(false);
+      setRole(null);
     }
+  }, []);
 
- // chek user login or not 
- useEffect(() => {
- const chekRole = ()=>{
-  const token = localStorage.getItem("token");
-  if(!token){
+  // Change Theme
+  const changeTheme = () => {
+    const newTheme = !dark;
+    document.documentElement.classList.toggle("dark", newTheme);
+    setDark(newTheme);
+  };
+
+  // Logout
+  const logout = async () => {
+    await signOut(getAuth());
+    localStorage.removeItem("token");
+
     setLogin(false);
     setRole(null);
-    return;
-  }
-  setLogin(true)
-  const data = jwtDecode(token);
-  setRole(data.role)
-}
-chekRole();
-}, []);
+    setMore(false);
 
-// cange thems 
-const changeThems = ()=>{
-setDark(!dark);
-    if (!dark) {
-      document.documentElement.classList.toggle("dark")
-    } else {
-      document.documentElement.classList.remove("dark");
+    navigate("/result", {
+      state: {
+        message: "Logout success",
+        value: true,
+        next: "/"
+      }
+    });
+  };
+
+  // Navigation Items
+  const items = [
+    {
+      name: "Home",
+      path: "/",
+      icon: <i className="fa-solid fa-house" />
+    },
+    {
+      name: "Rock",
+      path: "/rock",
+      icon: <RiVipDiamondFill />
+    },
+    {
+      name: "Learn",
+      path: "/learn",
+      icon: <FaGraduationCap />
     }
-}
+  ];
 
+  return (
+    <>
+      {/* Top Header */}
+      <header
+        className="fixed top-0 left-0 w-full h-14 z-40
+        flex items-center justify-between px-5
+        bg-white/90 dark:bg-zinc-950/90
+        backdrop-blur-xl
+        border-b border-gray-200/60 dark:border-zinc-800"
+      >
+        {/* Logo */}
+        <img
+          src="/m.png"
+          alt="Market Rock"
+          className="w-9 h-9 object-contain"
+        />
 
+        {/* Right Side */}
+        <div className="flex items-center gap-3">
 
- // singout
- const userLogout = async ()=>{
-  const auth = getAuth();
-  await signOut(auth);
-  localStorage.removeItem("token")
-   navigate("/result" , {state:{ message:"Logout seccess", value:true , next:"/"}})
-  
- }
+          {/* Sign In / Profile */}
+          <Link
+            to={login ? "/profile" : "/singIn"}
+            className="flex items-center justify-center
+            gap-2 px-3 h-9 rounded-full
+            bg-emerald-500/10 text-emerald-600
+            dark:text-emerald-400
+            hover:bg-emerald-500/20 transition"
+          >
+            <i className={`fa-solid ${
+              login ? "fa-user" : "fa-right-to-bracket"
+            }`} />
 
-
-
-
-    return(<>
-    <div className="navbar  flex fixed bg-white dark:bg-zinc-800  right-0  sm:w-full w-40 z-40 top-0 sm:justify-center justify-end items-center">
-        {/* max area navbar  */}   
-     <div className={`middle z-50  shadow-md  bg-white dark:bg-zinc-800   border-gray-200 sm:rounded-bl-2xl flex sm:justify-center   sm:rounded-br-2xl sm:h-12 h-screen sm:w-[80%] w-90 ${show ? "sm:flex hidden" : "flex sm:hidden"}`}>
-      <ul className="w-full rounded-2xl   bg-white dark:bg-zinc-800 dark:text-white  z-50 h-full p-2 sm:p-0 flex   pb-2 pt-3 sm:justify-around   flex-col sm:flex-row items-center  gap-2">
-        {/* change thems */}
-        <div onClick={changeThems} className="w-16 h-8  rounded-full bg-gray-300 dark:bg-slate-700 fixed top-2 right-3 z-50 shadow-md cursor-pointer  items-center p-1 transition">
-          <div className="w-6 h-6 rounded-full bg-white flex items-center justify-center shadow-md transition-transform duration-300 dark:translate-x-8 ">
-            {dark ? <FaSun className="text-yellow-500 text-xs"/> :  <FaMoon className="text-slate-700 text-xs"/>}
-          </div>
-        </div>
-
-         <li className="w-full  sm:hidden mb-5  flex justify-startpl-2"><i class="fa-solid fa-xmark cursor-pointer" onClick={change}></i></li>
-         <div className={`profile  flex gap-2 sm:hidden w-full h-15 mb-2 flex-col justify-center items-center ${login ? "block" : "hidden"}` }>
-           <Link to={"/profile"} >
-            <div className="profile h-15 w-15 rounded-full bg-green-300 flex justify-center items-center"> <i className="fa-solid fa-user text-3xl text-white"></i></div>
+            <span className="text-xs font-semibold">
+              {login ? "Profile" : "Sign In"}
+            </span>
           </Link>
         </div>
-        <li  className="cursor-pointer   rounded-2xl w-full  p-1 h-9 sm:w-20"><Link to={"/"} className="flex gap-6 sm:gap-3 justify-start items-center sm:justify-center h-full w-full"> <i class="fa-solid fa-house font-serif"></i><span>Home</span> </Link></li>
-        <li  className="cursor-pointer  rounded-2xl w-full  p-1 h-9 sm:w-20"><Link to={"/rock"} className="flex gap-6 sm:gap-3 justify-start items-center sm:justify-center h-full w-full"> <RiVipDiamondFill className=" text-[20px]" /><span>Rock</span> </Link></li>
-        <li  className="cursor-pointer rounded-2xl w-full  p-1 h-9 sm:w-20"><Link to={"/rockAi"} className="flex gap-6 sm:gap-3 justify-start items-center sm:justify-center h-full w-full"> <i class="fa-solid fa-book-open"></i><span>RockAi</span> </Link></li>
-        <li  className="cursor-pointer rounded-2xl w-full  p-1 h-9 sm:w-20"><Link to={"/learn"} className="flex gap-6 sm:gap-3 justify-start items-center sm:justify-center h-full w-full"> <FaGraduationCap size={22} /><span>Learn</span> </Link></li>
+      </header>
 
-        <div className={`moreOption  relative  rounded-2xl  p-1 h-9 w-40  sm:w-20 `}>
-        <li  className={`moreOption  cursor-pointer  rounded-2xl flex gap-6 sm:gap-3 justify-start items-center sm:justify-center h-full w-full `}> <i class="fa-solid fa-ellipsis-vertical"></i>More</li>
-            <div className="other-option bg-white dark:bg-zinc-800 absolute  top-6 -left-1 min-h-30 w-40 rounded-2xl shadow-md ">
-                <ul className="h-full w-full flex flex-col pt-3 items-center pr-3 pl-3">
-                      <li  className="cursor-pointer h-10 rounded-2xl w-full  text-center flex justify-center items-center "><Link to={"/about"}>About</Link></li>
-                      <li  className="cursor-pointer h-10 rounded-2xl mb-2 w-full  text-center flex justify-center items-center "><Link to={"/contact"}>Contact</Link></li>
-                      <li  className="cursor-pointer hidden  h-10 rounded-2xl mb-2 w-full  text-center sm:flex justify-center items-center "><Link to={"/help"}>Help</Link></li>
-                      <li  className={`cursor-pointer h-10 rounded-2xl mb-2 hidden w-full  text-center  justify-center items-center  ${role == "ADMIN" ? "sm:block" : "hidden"}`}><Link to={"/admin"} className="flex gap-6 sm:gap-3 justify-start items-center sm:justify-center h-full w-full pl-1"><i class="fa-solid fa-user-shield "></i> Admin</Link></li>
-                      <button className={`border-red-600 mt-3  border-2 bg-red-500 text-white mb-3 w-full rounded-2xl h-9 cursor-pointer ${login == true ? " hidden sm:block" : "hidden"}`} onClick={userLogout}> <i className="fa-solid fa-right-from-bracket"></i> Logout</button> 
-                </ul>
-            </div>
+      {/* Bottom Navbar */}
+      <nav
+        className="fixed bottom-3 left-1/2 -translate-x-1/2
+        w-[calc(100%-20px)] max-w-[520px] z-50"
+      >
+        <div
+          className="relative h-15 flex items-center justify-around
+          px-1 py-2 rounded-2xl
+          bg-white/95 dark:bg-zinc-900/95
+          backdrop-blur-xl
+          border border-gray-200 dark:border-zinc-700
+          shadow-[0_8px_35px_rgba(0,0,0,0.16)]"
+        >
+
+          {/* Main Navigation */}
+          {items.map((item) => {
+            const active = location.pathname === item.path;
+
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                onClick={() => setMore(false)}
+                className={`flex flex-col items-center justify-center
+                gap-1 flex-1 py-2 rounded-xl
+                transition-all duration-200
+                ${
+                  active
+                    ? "text-emerald-500"
+                    : "text-gray-500 dark:text-gray-400 hover:text-emerald-500"
+                }`}
+              >
+                <span className={`text-xl transition-transform
+                  ${active ? "scale-110" : ""}`}>
+                  {item.icon}
+                </span>
+
+                <span className="text-[10px] font-medium">
+                  {item.name}
+                </span>
+              </Link>
+            );
+          })}
+
+          {/* More */}
+          <div className="relative flex-1 flex justify-center">
+
+            <button
+              onClick={() => setMore(!more)}
+              className={`flex flex-col items-center justify-center
+              gap-1 py-2 w-full transition
+              ${
+                more
+                  ? "text-emerald-500"
+                  : "text-gray-500 dark:text-gray-400"
+              }`}
+            >
+              <i className="fa-solid fa-ellipsis text-xl" />
+              <span className="text-[10px] font-medium">
+                More
+              </span>
+            </button>
+
+            {/* More Dropdown */}
+            {more && (
+              <div
+                className="absolute bottom-[70px] right-0 w-48
+                p-2 rounded-2xl shadow-xl
+                bg-white dark:bg-zinc-900
+                border border-gray-200 dark:border-zinc-700
+                text-gray-700 dark:text-gray-200"
+              >
+                <button
+               onClick={() => {
+              changeTheme();
+                 setMore(false);
+                }}
+              className="w-full text-left px-4 py-3 rounded-xl text-sm
+            hover:bg-emerald-50 dark:hover:bg-zinc-800
+            hover:text-emerald-500 transition"
+            >
+           <i className={`fa-solid ${dark ? "fa-sun" : "fa-moon"} mr-2`} />
+            {dark ? "Light Mode" : "Dark Mode"}
+             </button>
+                {[
+                  ["About", "/about"],
+                  ["Contact", "/contact"],
+                  ["Help", "/help"],
+                  ...(role === "ADMIN"
+                    ? [["Admin", "/admin"]]
+                    : [])
+                ].map(([name, path]) => (
+                  <Link
+                    key={path}
+                    to={path}
+                    onClick={() => setMore(false)}
+                    className="block px-4 py-3 rounded-xl text-sm
+                    hover:bg-emerald-50 dark:hover:bg-zinc-800
+                    hover:text-emerald-500 transition"
+                  >
+                    {name}
+                  </Link>
+                ))}
+
+                {login && (
+                  <>
+                    <div className="h-px bg-gray-200 dark:bg-zinc-700 my-1" />
+
+                    <button
+                      onClick={logout}
+                      className="w-full text-left px-4 py-3
+                      text-sm text-red-500
+                      hover:bg-red-50 dark:hover:bg-zinc-800
+                      rounded-xl transition"
+                    >
+                      <i className="fa-solid fa-right-from-bracket mr-2" />
+                      Logout
+                    </button>
+                  </>
+                )}
+              </div>
+            )}
+          </div>
         </div>
-        <li  className={`cursor-pointer    rounded-2xl w-full  p-1 h-9 sm:w-20 ${login == true ? "hidden sm:flex" : "hidden"}`}><Link to={"/profile"} className="flex gap-6 sm:gap-3 justify-start items-center sm:justify-center h-full w-full"> <i className="fa-solid fa-user text-black dark:text-white"></i></Link></li>
-        <li  className="cursor-pointer sm:hidden  rounded-2xl w-full  p-1 h-9 sm:w-20"><Link to={"/help"} className="flex gap-6 sm:gap-3 justify-start items-center sm:justify-center h-full w-full"> <i class="fa-solid fa-circle-question"></i><span>Help</span> </Link></li>
-        <li  className={`cursor-pointer sm:hidden  h-10 rounded-2xl mb-2 w-full  text-center  justify-center items-center ${role == "ADMIN" ? "" : "hidden"}`}><Link to={"/admin"} className="flex gap-6 sm:gap-3 justify-start items-center sm:justify-center h-full w-full pl-1"><i class="fa-solid fa-user-shield"></i> Admin</Link></li>
-        <button className={`border-red-600 mt-3 sm:hidden border-2 bg-red-500 text-white mb-3 w-full rounded-2xl h-9 cursor-pointer ${login == true ? "block" : "hidden"}`} onClick={userLogout}> <i className="fa-solid fa-right-from-bracket"></i> Logout</button> 
-        <li  className={`cursor-pointer mt-2 sm:mt-0 ${login == true ? "hidden" : "block"} `}><Link to={"/singIn"}><button className="shape text-white border-white shadow-md h-9 w-20 rounded-2xl cursor-pointer">sing in</button></Link></li>
-      </ul>
-     </div>
-
-     {/* icon */}
-     <div className="h-10 sm:hidden w-10 dark:text-white absolute z-30 right-0 top-3 rounded-2xl" onClick={change}>
-      <i class="fa-solid fa-bars text-[20px]"></i>
-     </div>
-
-     {/* icon area  */}
-     <div className="icon w-full bg-white dark:bg-zinc-800  top-0 fixed shadow-md sm:shadow-none ">
-      <img src="m.png" alt="" className="h-10 w-10"/>
-     </div>
-
-     {/* change-thems */}
-    <div onClick={changeThems} className="w-16 h-6 hidden sm:flex rounded-full  fixed top-3 right-3 z-50 shadow-md cursor-pointer  items-center p-1 transition">
-      <div className="w-6 h-6 rounded-full bg-white flex items-center justify-center shadow-md transition-transform duration-300 dark:translate-x-8 ">
-        {dark ? <FaSun className="text-yellow-500 text-xs"/> :  <FaMoon className="text-slate-700 text-xs"/>}
-      </div>
-    </div>
-
-    </div>
-    </>)
+      </nav>
+    </>
+  );
 }
 
 export default Navbar;

@@ -14,20 +14,15 @@ import Profile from './pages/user/userProfile'
 import About from './pages/more/about'
 import Contact from './pages/more/contact'
 import SwingStockDetails from './pages/rockpage/rockSwingStock/swingStockDetails/stockDetails'
-import IpoDetails from './pages/rockpage/rockIpos/ipoDetails'
 import Help from './pages/more/help'
 import AddSwingStock from './pages/admin/addStock'
 import LivePage from './pages/learn/dailyLive/livePage'
-import { ImageOff } from 'lucide-react'
 import UpdateIndexResult from './pages/admin/updateIndexResult'
 import AddIndexPrice from './pages/admin/addIndexPrice'
 import AddRockPost from './pages/admin/addRockPost'
 import SingIn from './pages/user/singIn'
 import AddUserData from './pages/user/addUserData'
-import RockAi from './pages/rockAi/RockAi'
 import { ProtectRouts } from './pages/service/protectRouts'
-import AiStock from './pages/rockAi/AiStock/AiStock'
-import AiIndex from './pages/rockAi/AiIndex/AiIndex'
 function App() {
  
 
@@ -39,26 +34,14 @@ function App() {
       path:"/",
       element:<><Home></Home></>
     },
-     {
-      path:"/rockAi",
-      element:<><RockAi></RockAi></>
-    },
-    {
-      path:"/rockAi/Stocks",
-      element:<><AiStock></AiStock></>
-    },
+
 
     // rock page
     {
       path:"/rock",
       element:<><Rock></Rock></>
     },
-    {
-      path:"/AiIndex",
-      element:<><AiIndex></AiIndex></>
-    },
-
-     {
+        {
       path:"/learn",
       element:<><Learn></Learn></>
     },
@@ -66,10 +49,7 @@ function App() {
       path:"/joinLIve",
       element:<><LivePage></LivePage></>
     },
-     {
-      path:"/rockAi",
-      element:<><RockAi></RockAi></>
-     },
+    
       {
       path:"/singIn",
       element:<><SingIn></SingIn></>
@@ -91,10 +71,6 @@ function App() {
       {
       path:"/rockPostDetails",
       element:<><FullDetailsPost></FullDetailsPost></>
-      },
-      {
-      path:"/ipoDetails",
-      element:<><IpoDetails></IpoDetails></>
       },
          {
       path:"/profile",
