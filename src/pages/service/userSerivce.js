@@ -16,7 +16,7 @@ return data.role;
 export const login= async(data)=>{
 
 // login 
-const res = await axios.post("http://localhost:8080/user/login",data,
+const res = await axios.post("https://market-rock-backend-4.onrender.com/user/login",data,
     { headers:{"Content-Type": "text/plain"} }
     )
  localStorage.setItem("token" , res.data.token);
@@ -25,7 +25,7 @@ const res = await axios.post("http://localhost:8080/user/login",data,
 
 // register
 export const register = async(data)=>{
-    const res = await axios.post("http://localhost:8080/user/register",data);
+    const res = await axios.post("https://market-rock-backend-4.onrender.com/user/register",data);
     return res.data;
 }
 

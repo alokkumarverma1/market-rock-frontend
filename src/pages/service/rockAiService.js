@@ -3,7 +3,7 @@ import axios from "axios";
 
 // send request
 export const  sendMessage = async (data)=>{
- const res = await axios.post("http://localhost:8080/rockAi/message",data , {
+ const res = await axios.post("https://market-rock-backend-4.onrender.com/rockAi/message",data , {
     headers:{ "Content-Type": "text/plain"}
  } );
  return res.data;
@@ -11,7 +11,7 @@ export const  sendMessage = async (data)=>{
 
 // get stock details 
 export const stockDetails = async (data)=>{
-   const res = await axios.post("http://localhost:8080/rockAi/stockDetails" , data, {
+   const res = await axios.post("https://market-rock-backend-4.onrender.com/rockAi/stockDetails" , data, {
     headers:{ "Content-Type": "text/plain"}
  });
  console.log(res.data)
