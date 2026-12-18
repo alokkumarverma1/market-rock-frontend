@@ -1,8 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { getAuth } from "firebase/auth";
-import { userProfileData } from "../../../firebase/services/userServiceFb";
-import { onAuthStateChanged } from "firebase/auth";
 import { deleteSwingStock } from "../../service/rockService";
 import { FaArrowRight } from "react-icons/fa";
 import { role } from "../../service/userSerivce";

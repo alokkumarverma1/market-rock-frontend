@@ -1,5 +1,5 @@
 import { getAuth, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
-import { doc , getDoc ,setDoc } from "firebase/firestore";
+import { doc , getDoc } from "firebase/firestore";
 import { db } from "../firebase";
 
 
@@ -18,9 +18,8 @@ export const userSingIn =async ()=>{
 
 // user profile data 
  export const userProfileData = async(user)=>{
- const docRef =await doc(db, "user", user.uid);
+ const docRef = doc(db, "user", user.uid);
  const docSnap = await getDoc(docRef);
- const data = docSnap.data();
  return docSnap.exists() ? docSnap.data() : null;
 }
  

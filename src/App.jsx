@@ -17,7 +17,6 @@ import SwingStockDetails from './pages/rockpage/rockSwingStock/swingStockDetails
 import Help from './pages/more/help'
 import AddSwingStock from './pages/admin/addStock'
 import LivePage from './pages/learn/dailyLive/livePage'
-import UpdateIndexResult from './pages/admin/updateIndexResult'
 import AddIndexPrice from './pages/admin/addIndexPrice'
 import AddRockPost from './pages/admin/addRockPost'
 import SingIn from './pages/user/singIn'
@@ -96,10 +95,6 @@ function App() {
       element:<><AddSwingStock></AddSwingStock></>
     },
     {
-      path:"/addResult",
-      element:<><UpdateIndexResult></UpdateIndexResult></>
-    },
-    {
      path:"/addIndexPrice",
      element:<><AddIndexPrice></AddIndexPrice></>
     },
@@ -112,8 +107,9 @@ function App() {
     },
    
 
-// more page    
-  
+// more page   
+
+  // show status result
     {
       path:"/result",
       element:<><Result></Result></>

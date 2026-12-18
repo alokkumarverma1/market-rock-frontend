@@ -1,3 +1,4 @@
+
 import axios from "axios";
 import { jwtDecode } from "jwt-decode";
 
@@ -12,20 +13,17 @@ return data.role;
 }
 
 
-// loign 
+// login
 export const login= async(data)=>{
-
-// login 
-const res = await axios.post("https://market-rock-backend-4.onrender.com/user/login",data,
+const res = await axios.post("http://localhost:8080/user/login",data,
     { headers:{"Content-Type": "text/plain"} }
     )
- localStorage.setItem("token" , res.data.token);
  return res.data;
 }
 
 // register
 export const register = async(data)=>{
-    const res = await axios.post("https://market-rock-backend-4.onrender.com/user/register",data);
-    return res.data;
+    const res = await axios.post("http://localhost:8080/user/register",data);
+     localStorage.setItem("token", res.data.token)
+    return true ? res.data.status == "sucess" : false;
 }
-

@@ -16,12 +16,11 @@ function Rock(){
 
 
 const [swingstock , setSwingstock] = useState([])    
-const [indexDirection , setIndexDirection] = useState({})
 const [indexPrice , setIndexPrice] = useState([])
 const [post , setPost] = useState([])
 const[search,setSearch] = useState("")
 const [filteredStocks, setFilteredStocks] = useState([]);
-const [profit,setProfit] = useState("");
+const [profit,setProfit] = useState();
 
 // firebase functions
 useEffect(()=>{
@@ -42,7 +41,11 @@ const getAllIndexPrice = async ()=>{
 // get index total month profit 
  const allProfit =async()=>{
    const res =await IndexMonthProfit();
-   setProfit(res.total)
+   if(!res){
+    setProfit(0)
+   }else{
+    setProfit(res)
+   }
    }
 
 

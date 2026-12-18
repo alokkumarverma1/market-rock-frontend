@@ -1,11 +1,10 @@
-import React, { use, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { register } from "../service/userSerivce";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 
 function AddUserData() {
-    
     const location = useLocation();
     const navigate = useNavigate();
     const [user, setUser] = useState({id:location.state?.id || "", userName: "", email:location.state?.email || "", number: "", city: "", age: "",about: "" });

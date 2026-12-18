@@ -1,20 +1,19 @@
-import React from "react";
 import { userSingIn } from "../../firebase/services/userServiceFb";
 import { useNavigate } from "react-router-dom";
 import { login } from "../service/userSerivce";
-import { signOut } from "firebase/auth";
-import { ProtectRouts } from "../service/protectRouts";
 function SingIn() {
 
   const navigate = useNavigate();
 
   const handleGoogleSignIn = async() => {
    try{
+    // singin user
      const res = await userSingIn();
     if(!res.value){
       navigate("/addUserData" , {state:{id:res.uid, email:res.email}});
       return;
     }
+    // login user
     const data = await login(res.uid);
     localStorage.setItem("token", data)
     navigate("/")

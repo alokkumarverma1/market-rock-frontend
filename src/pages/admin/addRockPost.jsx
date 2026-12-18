@@ -18,7 +18,7 @@ function AddRockPost() {
         e.preventDefault();
        try{
          const res = await AddPost(post);
-         if(res.status == 201){
+         if(res.status == 200){
             navigate("/result" , {state:{value:true,message:"add success" ,next:"/"}})
          }else{
               navigate("/result" , {state:{value:false,message:"something wrong" ,next:"/addPost"}})
